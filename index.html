@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfólio | Automação n8n + IA</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-zinc-950 text-zinc-100">
+  <div class="max-w-6xl mx-auto px-6 py-12">
+
+    <!-- HERO -->
+    <header class="flex flex-col gap-6">
+      <div class="flex items-center justify-between flex-wrap gap-4">
+        <div>
+          <h1 class="text-3xl md:text-5xl font-bold tracking-tight">
+            Evilasio Ferreira
+          </h1>
+          <p class="text-zinc-300 mt-2 text-lg">
+            Especialista em Automação (n8n) + Integrações + IA
+          </p>
+        </div>
+
+        <div class="flex gap-3">
+          <a href="https://github.com/evilasioferreira/n8n-projetos/tree/main" target="_blank"
+             class="px-4 py-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 transition">
+            GitHub
+          </a>
+          <a href="#demo"
+             class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 transition font-semibold">
+            Testar Live Demo
+          </a>
+          <a href="#status"
+             class="px-4 py-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 transition">
+            Status
+          </a>
+        </div>
+      </div>
+
+      <div class="bg-zinc-900/50 border border-zinc-800 rounded-2xl p-6">
+        <p class="text-zinc-200 text-lg">
+          Construo automações que conectam sistemas, reduzem trabalho manual e entregam resultado real:
+          <span class="text-emerald-400 font-semibold">agendamento</span>,
+          <span class="text-emerald-400 font-semibold">atendimento</span>,
+          <span class="text-emerald-400 font-semibold">integrações</span>,
+          <span class="text-emerald-400 font-semibold">IA aplicada</span>.
+        </p>
+      </div>
+    </header>
+
+    <!-- LIVE DEMO -->
+    <section id="demo" class="mt-14">
+      <h2 class="text-2xl font-bold">⚡ Live Demo (teste agora)</h2>
+      <p class="text-zinc-300 mt-2">
+        Você pode testar via formulário e receber a resposta em seu whatsapp ou conversar direto com meu agente de IA.
+      </p>
+
+      <div class="mt-6 grid md:grid-cols-2 gap-6">
+
+        <!-- FORM ESQUERDA -->
+        <form id="demoForm"
+          class="bg-zinc-900/50 border border-zinc-800 rounded-2xl p-6 flex flex-col gap-4">
+
+          <div>
+            <label class="text-sm text-zinc-300">Nome</label>
+            <input name="nome" required
+              class="w-full mt-1 p-3 rounded-xl bg-zinc-950 border border-zinc-800 focus:outline-none focus:border-emerald-500"
+              placeholder="Ex: Ana Souza" />
+          </div>
+
+          <div>
+            <label class="text-sm text-zinc-300">Empresa</label>
+            <input name="empresa"
+              class="w-full mt-1 p-3 rounded-xl bg-zinc-950 border border-zinc-800 focus:outline-none focus:border-emerald-500"
+              placeholder="Ex: TechCorp" />
+          </div>
+
+          <div>
+            <label class="text-sm text-zinc-300">WhatsApp</label>
+            <input name="contato" required
+              class="w-full mt-1 p-3 rounded-xl bg-zinc-950 border border-zinc-800 focus:outline-none focus:border-emerald-500"
+              placeholder="Ex: +55 81 99990001" />
+          </div>
+
+          <div>
+            <label class="text-sm text-zinc-300">O que você quer automatizar?</label>
+            <textarea name="desafio" rows="4" required
+              class="w-full mt-1 p-3 rounded-xl bg-zinc-950 border border-zinc-800 focus:outline-none focus:border-emerald-500"
+              placeholder="Ex: atendimento inicial + agendamento + CRM + relatório..."></textarea>
+          </div>
+
+          <button type="submit"
+            class="mt-2 px-4 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 transition font-semibold">
+            Enviar e receber demonstração 🚀
+          </button>
+
+          <p id="result" class="text-sm text-zinc-300"></p>
+        </form>
+
+        <!-- CHAT DIREITA -->
+        <div class="bg-zinc-900/50 border border-zinc-800 rounded-2xl p-6 flex flex-col">
+          <div class="flex items-start justify-between gap-4">
+            <div>
+              <h3 class="text-lg font-semibold">💬 Chat com o Agente IA (n8n)</h3>
+              <p class="text-zinc-300 text-sm mt-1">
+                Converse ao vivo com um agente conectado às minhas automações.
+              </p>
+            </div>
+
+            <button id="btnResetChat"
+              class="px-3 py-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 transition text-sm">
+              Reiniciar
+            </button>
+          </div>
+
+          <!-- Nome para iniciar -->
+          <div id="chatStart" class="mt-4 p-4 rounded-2xl bg-zinc-950 border border-zinc-800">
+            <label class="text-sm text-zinc-300">Informe seu nome para iniciar</label>
+            <div class="flex gap-2 mt-2">
+              <input id="chatNome"
+                class="w-full p-3 rounded-xl bg-zinc-950 border border-zinc-800 focus:outline-none focus:border-emerald-500"
+                placeholder="Ex: Carlos (Recrutador)" />
+              <button id="btnIniciarChat"
+                class="px-4 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 transition font-semibold">
+                Iniciar
+              </button>
+            </div>
+            <p class="text-xs text-zinc-500 mt-2">
+              Dica: você pode perguntar sobre fluxos, integrações, cases e arquitetura.
+            </p>
+          </div>
+
+          <!-- Janela de mensagens -->
+          <div id="chatBox"
+            class="mt-4 flex-1 hidden flex-col gap-3 overflow-y-auto p-4 rounded-2xl bg-zinc-950 border border-zinc-800"
+            style="min-height: 360px; max-height: 360px;">
+          </div>
+
+          <!-- Input mensagem -->
+          <div id="chatInputArea" class="mt-4 hidden">
+            <div class="flex gap-2">
+              <input id="chatMessage"
+                class="w-full p-3 rounded-xl bg-zinc-950 border border-zinc-800 focus:outline-none focus:border-emerald-500"
+                placeholder="Digite sua mensagem..." />
+              <button id="btnEnviarMsg"
+                class="px-4 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 transition font-semibold">
+                Enviar
+              </button>
+            </div>
+            <p id="chatStatus" class="text-xs text-zinc-500 mt-2"></p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- STATUS -->
+    <section id="status" class="mt-14">
+      <h2 class="text-2xl font-bold">📡 Status da Infra</h2>
+      <p class="text-zinc-300 mt-2">
+        Monitoramento público (Uptime Kuma).
+      </p>
+
+      <div class="mt-6 bg-zinc-900/50 border border-zinc-800 rounded-2xl p-6">
+        <p class="text-zinc-300">
+          👉 Link do status:
+          <a class="text-emerald-400 underline" target="_blank"
+             href="https://status.atendon.com.br/status/infra">
+            status.atendon.com.br
+          </a>
+        </p>
+      </div>
+    </section>
+
+    <!-- PROJECTS (CARROSSEL 1 POR VEZ) -->
+    <section class="mt-14">
+      <div class="flex items-center justify-between gap-4 flex-wrap">
+        <div>
+          <h2 class="text-2xl font-bold">🧩 Projetos (n8n)</h2>
+          <p class="text-zinc-300 mt-2">
+            Alguns fluxos reais exportados em JSON + documentação.
+          </p>
+        </div>
+
+        <!-- Setas bonitas -->
+        <div class="flex gap-2">
+          <button id="btnPrev"
+            class="w-11 h-11 rounded-full bg-zinc-900/60 border border-zinc-800 hover:bg-zinc-800 transition flex items-center justify-center"
+            aria-label="Projeto anterior">
+            <span class="text-lg">←</span>
+          </button>
+
+          <button id="btnNext"
+            class="w-11 h-11 rounded-full bg-zinc-900/60 border border-zinc-800 hover:bg-zinc-800 transition flex items-center justify-center"
+            aria-label="Próximo projeto">
+            <span class="text-lg">→</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="mt-6">
+        <div class="relative overflow-hidden">
+          <div id="projectCardWrapper"
+            class="transition-all duration-300 ease-out opacity-100 translate-x-0">
+          </div>
+        </div>
+
+        <div class="mt-4 flex items-center justify-between text-sm text-zinc-500">
+          <p id="projectsHint"></p>
+          <div class="flex gap-2" id="dots"></div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="mt-16 text-center text-zinc-500 text-sm">
+      Feito com Docker + Traefik + n8n. Sem print fake, só automação nervosa 😄
+    </footer>
+  </div>
+
+  <script>
+    // =========================
+    // FORM PRINCIPAL
+    // =========================
+    const form = document.getElementById("demoForm");
+    const result = document.getElementById("result");
+
+    const N8N_WEBHOOK_URL = "https://noiton.atendon.com.br/webhook/formularioSite";
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      result.textContent = "Enviando...";
+
+      const data = Object.fromEntries(new FormData(form).entries());
+
+      try {
+        const res = await fetch(N8N_WEBHOOK_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(data),
+        });
+
+        if (!res.ok) throw new Error("Falha ao enviar para o webhook");
+
+        result.textContent = "Pronto! Se tudo estiver certo, você receberá a resposta no contato informado 🚀";
+        form.reset();
+      } catch (err) {
+        result.textContent = "Ops! Não consegui enviar agora. Verifique o webhook do n8n e o CORS.";
+      }
+    });
+
+    // =========================
+    // CHAT COM AGENTE IA (n8n)
+    // =========================
+    const N8N_CHAT_WEBHOOK_URL = "https://noiton.atendon.com.br/webhook/agenteSite";
+
+    const chatStart = document.getElementById("chatStart");
+    const chatNome = document.getElementById("chatNome");
+    const btnIniciarChat = document.getElementById("btnIniciarChat");
+
+    const chatBox = document.getElementById("chatBox");
+    const chatInputArea = document.getElementById("chatInputArea");
+    const chatMessage = document.getElementById("chatMessage");
+    const btnEnviarMsg = document.getElementById("btnEnviarMsg");
+    const chatStatus = document.getElementById("chatStatus");
+
+    const btnResetChat = document.getElementById("btnResetChat");
+
+    let sessionId = null;
+    let nomeUsuario = null;
+
+    function newSessionId() {
+      return "sess_" + Math.random().toString(36).slice(2) + "_" + Date.now();
+    }
+
+    function addMessage({ from, text }) {
+      const wrapper = document.createElement("div");
+
+      const isUser = from === "user";
+      wrapper.className = isUser ? "flex justify-end" : "flex justify-start";
+
+      const bubble = document.createElement("div");
+      bubble.className =
+        (isUser
+          ? "max-w-[85%] rounded-2xl px-4 py-3 bg-emerald-600 text-white"
+          : "max-w-[85%] rounded-2xl px-4 py-3 bg-zinc-900 border border-zinc-800 text-zinc-100");
+
+      bubble.style.whiteSpace = "pre-wrap";
+      bubble.textContent = text
+        .replaceAll(" - ", "\n- ")
+        .replaceAll("•", "\n•");
+
+      wrapper.appendChild(bubble);
+      chatBox.appendChild(wrapper);
+      chatBox.scrollTop = chatBox.scrollHeight;
+    }
+
+    function setTyping(isTyping) {
+      chatStatus.textContent = isTyping ? "Agente digitando..." : "";
+    }
+
+    function startChat() {
+      const nome = (chatNome.value || "").trim();
+      if (!nome) {
+        alert("Informe seu nome para iniciar.");
+        chatNome.focus();
+        return;
+      }
+
+      nomeUsuario = nome;
+      sessionId = newSessionId();
+
+      chatStart.classList.add("hidden");
+      chatBox.classList.remove("hidden");
+      chatInputArea.classList.remove("hidden");
+
+      addMessage({
+        from: "bot",
+        text: `Olá, ${nomeUsuario}! 👋 Pode me contar o que você quer automatizar? (n8n, WhatsApp, integrações, IA...)`
+      });
+
+      chatMessage.focus();
+    }
+
+    async function sendChatMessage() {
+      const msg = (chatMessage.value || "").trim();
+      if (!msg) return;
+
+      addMessage({ from: "user", text: msg });
+      chatMessage.value = "";
+
+      setTyping(true);
+
+      try {
+        const res = await fetch(N8N_CHAT_WEBHOOK_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            sessionId,
+            nome: nomeUsuario,
+            mensagem: msg,
+            origem: "portfolio-site",
+            timestamp: new Date().toISOString()
+          }),
+        });
+
+        if (!res.ok) throw new Error("Falha no chat webhook");
+
+        const data = await res.json().catch(() => null);
+
+        const reply =
+          data?.reply ||
+          data?.message ||
+          data?.resposta ||
+          "Recebi sua mensagem! (Configure o retorno JSON do n8n com o campo reply)";
+
+        addMessage({ from: "bot", text: reply });
+      } catch (err) {
+        addMessage({
+          from: "bot",
+          text: "Ops 😅 não consegui responder agora. Verifique o webhook do chat no n8n e o retorno JSON."
+        });
+      } finally {
+        setTyping(false);
+      }
+    }
+
+    function resetChat() {
+      sessionId = null;
+      nomeUsuario = null;
+
+      chatBox.innerHTML = "";
+      chatMessage.value = "";
+      chatStatus.textContent = "";
+
+      chatStart.classList.remove("hidden");
+      chatBox.classList.add("hidden");
+      chatInputArea.classList.add("hidden");
+
+      chatNome.value = "";
+      chatNome.focus();
+    }
+
+    btnIniciarChat.addEventListener("click", startChat);
+
+    chatNome.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") startChat();
+    });
+
+    btnEnviarMsg.addEventListener("click", sendChatMessage);
+
+    chatMessage.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") sendChatMessage();
+    });
+
+    btnResetChat.addEventListener("click", resetChat);
+
+    // =========================
+    // PROJETOS (CARROSSEL 1 POR VEZ)
+    // =========================
+    const projects = [
+      {
+        title: "Agendamento com IA",
+        desc: "Atendimento inicial → validação → agenda → confirmação.",
+        link: "https://github.com/evilasioferreira/n8n-projetos/tree/main",
+      },
+      {
+        title: "WhatsApp + Evolution API",
+        desc: "Mensagens interativas + confirmação + registro em planilha/DB.",
+        link: "https://github.com/evilasioferreira/n8n-projetos/tree/main",
+      },
+      {
+        title: "Monitoramento & Logs",
+        desc: "Observabilidade + alertas e rastreabilidade.",
+        link: "https://github.com/evilasioferreira/n8n-projetos/tree/main",
+      },
+      {
+        title: "Integrações Google (Sheets/Calendar)",
+        desc: "Agendamento e sincronização automática de dados.",
+        link: "https://github.com/evilasioferreira/n8n-projetos/tree/main",
+      },
+      {
+        title: "Webhooks + Validação",
+        desc: "Entrada estruturada, validação e rotas de erro.",
+        link: "https://github.com/evilasioferreira/n8n-projetos/tree/main",
+      },
+      {
+        title: "Pós-atendimento com IA",
+        desc: "Classificação + decisão automática + logs.",
+        link: "https://github.com/evilasioferreira/n8n-projetos/tree/main",
+      },
+    ];
+
+    const btnPrev = document.getElementById("btnPrev");
+    const btnNext = document.getElementById("btnNext");
+    const projectCardWrapper = document.getElementById("projectCardWrapper");
+    const projectsHint = document.getElementById("projectsHint");
+    const dots = document.getElementById("dots");
+
+    let currentIndex = 0;
+
+    function cardHTML(p) {
+      return `
+        <div class="bg-zinc-900/50 border border-zinc-800 rounded-2xl p-6">
+          <h3 class="font-semibold text-lg">${p.title}</h3>
+          <p class="text-zinc-300 mt-2 text-sm">${p.desc}</p>
+          <div class="mt-4 flex gap-3">
+            <a href="${p.link}" target="_blank"
+              class="px-3 py-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 transition text-sm">
+              Ver no GitHub
+            </a>
+          </div>
+        </div>
+      `;
+    }
+
+    function updateHint() {
+      projectsHint.textContent = `Projeto ${currentIndex + 1} de ${projects.length}`;
+    }
+
+    function renderDots() {
+      dots.innerHTML = "";
+      projects.forEach((_, i) => {
+        const dot = document.createElement("button");
+        dot.className =
+          "w-2.5 h-2.5 rounded-full transition " +
+          (i === currentIndex ? "bg-emerald-500" : "bg-zinc-700 hover:bg-zinc-600");
+        dot.addEventListener("click", () => goToIndex(i));
+        dots.appendChild(dot);
+      });
+    }
+
+    function animateOut(direction = "next") {
+      projectCardWrapper.classList.remove("opacity-100", "translate-x-0");
+      projectCardWrapper.classList.add("opacity-0");
+      projectCardWrapper.classList.add(direction === "next" ? "-translate-x-4" : "translate-x-4");
+    }
+
+    function animateIn() {
+      projectCardWrapper.classList.remove("opacity-0", "-translate-x-4", "translate-x-4");
+      projectCardWrapper.classList.add("opacity-100", "translate-x-0");
+    }
+
+    function renderProject() {
+      projectCardWrapper.innerHTML = cardHTML(projects[currentIndex]);
+      updateHint();
+      renderDots();
+    }
+
+    function goToIndex(index) {
+      if (index === currentIndex) return;
+
+      const direction = index > currentIndex ? "next" : "prev";
+
+      animateOut(direction);
+
+      setTimeout(() => {
+        currentIndex = index;
+        renderProject();
+        animateIn();
+      }, 180);
+    }
+
+    btnPrev.addEventListener("click", () => {
+      const nextIndex = (currentIndex - 1 + projects.length) % projects.length;
+      goToIndex(nextIndex);
+    });
+
+    btnNext.addEventListener("click", () => {
+      const nextIndex = (currentIndex + 1) % projects.length;
+      goToIndex(nextIndex);
+    });
+
+    // Inicializa
+    renderProject();
+  </script>
+</body>
+</html>
